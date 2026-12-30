@@ -1,0 +1,18 @@
+manifest = 1
+id = "triage"
+name = "Stand-in triage"
+version = "0.1.0"
+description = "A stand-in for the triage plugin in the tests of the supervisor."
+license = "AGPL-3.0-or-later"
+
+[requires]
+core = ">=1,<2"
+
+[python]
+dependencies = []
+
+[system]
+commands = []
+
+[entry]
+python = "actl_triage:contributor"

@@ -1,0 +1,27 @@
+manifest = 1
+id = "supervisor"
+name = "Supervisor"
+version = "0.1.0"
+description = "Starts one agent that watches the others and answers their questions as your written policy allows."
+license = "AGPL-3.0-or-later"
+
+[requires]
+core = ">=1.13,<2"
+triage = ">=0.1,<1"
+
+[optional]
+
+[python]
+dependencies = []
+
+[system]
+commands = []
+services = []
+
+[entry]
+python = "actl_supervisor:contributor"
+
+[uses]
+network = []
+files = ["<config>/supervisor/policy.md (read; written once when missing)", "<state>/plugins/supervisor/ (state, cursor, ledger, the agent's directory)", "README.md, CLAUDE.md and AGENTS.md of agents' projects (read)"]
+programs = ["the harness of the chosen kind, started through core"]

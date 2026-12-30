@@ -1,0 +1,18 @@
+manifest = 1
+id = "readfake"
+name = "Stand-in harness"
+version = "0.1.0"
+description = "Core's fake agent, as a harness that can be started with reading tools only."
+license = "AGPL-3.0-or-later"
+
+[requires]
+core = ">=1.13,<2"
+
+[python]
+dependencies = []
+
+[system]
+commands = []
+
+[entry]
+python = "actl_readfake:contributor"
