@@ -1,5 +1,7 @@
 # orberad-supervisor
 
+<img src="docs/orberad.svg" align="right" width="72" alt="The logo of Orberad">
+
 One agent that watches your other agents. It answers the routine questions your written policy settles
 and brings everything else to you. A plugin of
 [Orberad](https://github.com/Vasissualiyp/orberad).
