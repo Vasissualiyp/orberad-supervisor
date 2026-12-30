@@ -10,18 +10,18 @@ import secrets
 from pathlib import Path
 from typing import Any
 
-from agentctl_core import agents
-from agentctl_core.agents import rails
-from agentctl_core.harness import registry
-from agentctl_core.hosts import fleet, inventory, node, protocol, route
-from agentctl_core.kernel.clock import iso, parse
-from agentctl_core.kernel.errors import ActlError, NotFound, Refused
-from agentctl_core.model import ids
-from agentctl_core.model.types import Actor, Agent, StartSpec
+from orberad import agents
+from orberad.agents import rails
+from orberad.harness import registry
+from orberad.hosts import fleet, inventory, node, protocol, route
+from orberad.kernel.clock import iso, parse
+from orberad.kernel.errors import NotFound, OrberadError, Refused
+from orberad.model import ids
+from orberad.model.types import Actor, Agent, StartSpec
 
-from actl_supervisor import callers, home, ledger, runtime, safetext, settings
+from orberad_supervisor import callers, home, ledger, runtime, safetext, settings
 
-SESSION = "actl-supervisor"
+SESSION = "orberad-supervisor"
 NODE_TIMEOUT_S = 60
 OFF = "the supervisor is off: set enabled = true under [plugins.supervisor] in config.toml"
 NO_FLAGS = (
@@ -169,7 +169,7 @@ def start_here(
             token = secrets.token_hex(16)
             store.write({"token": token, "kind": kind, "model": model})
             rec = route.start(_spec(kind, model, folder, actor, token))
-        except ActlError as refused:  # core leaves nothing of a start that failed
+        except OrberadError as refused:  # core leaves nothing of a start that failed
             store.write({})
             ledger.remove("starts", entry["id"])
             if written:  # as if nothing had happened
@@ -226,7 +226,7 @@ def _already(rec: Agent, policy: Path) -> dict[str, Any]:
 
 def _fleet_tools() -> set[str]:
     """The name of every tool of core's MCP server, ours and the other plugins' included."""
-    from agentctl_core.mcp import tools as core_tools
+    from orberad.mcp import tools as core_tools
 
     found = {tool.name for tool in core_tools.CORE}
     points = runtime.get().points

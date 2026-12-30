@@ -6,10 +6,10 @@ import os
 from dataclasses import replace
 
 import pytest
-from agentctl_core.kernel.errors import NotFound, Refused
+from orberad.kernel.errors import NotFound, Refused
 
-from actl_supervisor import project
 from conftest import Caller, agent, call, ref
+from orberad_supervisor import project
 
 
 @pytest.fixture

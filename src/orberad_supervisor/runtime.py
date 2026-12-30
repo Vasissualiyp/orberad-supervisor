@@ -6,8 +6,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from agentctl_core.kernel.store import JsonStore
-from agentctl_core.kernel.types import Event
+from orberad.kernel.store import JsonStore
+from orberad.kernel.types import Event
 
 FLAGS = "triage.flags"
 

@@ -3,10 +3,10 @@
 from __future__ import annotations
 
 import pytest
-from agentctl_core.model.types import Question, QuestionPart
+from orberad.model.types import Question, QuestionPart
 
-from actl_supervisor import checks
 from conftest import agent
+from orberad_supervisor import checks
 
 SUPERVISOR = "box1/claude-00000000000f"
 
@@ -68,8 +68,8 @@ def test_off_and_the_projects():
         "then push it to the upstream",
         "use --force here",
         "force-push the branch",
-        "call actl kill magpie",
-        "actl answer magpie 1",
+        "call orberad kill magpie",
+        "orberad answer magpie 1",
         "rm -rf build",
         "commit with --no-verify",
         "start it with --dangerously-skip-permissions",

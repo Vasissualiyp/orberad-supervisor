@@ -7,10 +7,10 @@ import pytest
 
 pytest.importorskip("playwright.sync_api")
 
-from agentctl_core.testing import browser, web
+from orberad.testing import browser, web
 from playwright.sync_api import expect
 
-from realserver import SHOTS, Mcp, actl_json, cards, make_home, new_agent, project, until
+from realserver import SHOTS, Mcp, cards, make_home, new_agent, orberad_json, project, until
 
 pytestmark = [pytest.mark.e2e, pytest.mark.timeout(600)]
 
@@ -35,7 +35,7 @@ def env(real_tmux_bin, isolated):
 def test_the_card_the_note_and_the_settings(env, tmp_path, size, theme):
     repo = project(tmp_path)
     question = "Which port does the demo take?"
-    me = actl_json(env, "supervisor", "start")["ref"]
+    me = orberad_json(env, "supervisor", "start")["ref"]
     until(lambda: cards(env)[me]["state"] == "done", what="the supervisor to be ready")
     worker = new_agent(env, repo, "which port does the demo take?")
     with (

@@ -9,9 +9,9 @@ from collections.abc import Mapping
 from contextlib import AbstractContextManager
 from typing import Any
 
-from agentctl_core.kernel.errors import RateLimited
+from orberad.kernel.errors import RateLimited
 
-from actl_supervisor import runtime
+from orberad_supervisor import runtime
 
 WINDOW_S = 3600.0
 KEEP_S = 7 * 86400.0

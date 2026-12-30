@@ -8,15 +8,15 @@ import time
 from collections.abc import Mapping
 from typing import Any
 
-from agentctl_core.hosts import fleet
-from agentctl_core.kernel.clock import parse
-from agentctl_core.kernel.errors import Refused
-from agentctl_core.model import ids, state
-from agentctl_core.model.card import card_of
-from agentctl_core.model.types import Agent
+from orberad.hosts import fleet
+from orberad.kernel.clock import parse
+from orberad.kernel.errors import Refused
+from orberad.model import ids, state
+from orberad.model.card import card_of
+from orberad.model.types import Agent
 
-from actl_supervisor import checks, control, ledger, runtime, safetext, settings
-from actl_supervisor.files import read_bounded
+from orberad_supervisor import checks, control, ledger, runtime, safetext, settings
+from orberad_supervisor.files import read_bounded
 
 POLL_S = 2.0
 MAX_CHANGES = 30

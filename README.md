@@ -1,10 +1,10 @@
-# actl-supervisor
+# orberad-supervisor
 
 One agent that watches your other agents. It answers the routine questions your written policy settles
 and brings everything else to you. A plugin of
-[agentctl-core](https://github.com/Vasissualiyp/agentctl-core).
+[Orberad](https://github.com/Vasissualiyp/orberad).
 
-![actl supervisor start and status: the supervisor runs, one reply sent, one question for you](docs/screenshots/status.png)
+![orberad supervisor start and status: the supervisor runs, one reply sent, one question for you](docs/screenshots/status.png)
 
 The picture was made with a stand-in harness (`readfake`) and made-up agents, not with a real model.
 
@@ -19,8 +19,8 @@ The picture was made with a stand-in harness (`readfake`) and made-up agents, no
 
 ## What you need
 
-- agentctl-core, interface 1.13 or newer (below 2).
-- Required plugin: [actl-triage](https://github.com/Vasissualiyp/actl-triage). The supervisor is told its
+- Orberad, interface 1.13 or newer (below 2).
+- Required plugin: [orberad-triage](https://github.com/Vasissualiyp/orberad-triage). The supervisor is told its
   flags. Without it this plugin is not loaded.
 - A harness that can be started with reading tools only. Today that is Claude Code; core refuses others.
 - To run it on another machine (the setting `host`): both plugins installed there, and `enabled = true` in that
@@ -28,15 +28,15 @@ The picture was made with a stand-in harness (`readfake`) and made-up agents, no
 
 ## Install
 
-1. Install [agentctl-core](https://github.com/Vasissualiyp/agentctl-core) and check it with `actl doctor`.
+1. Install [Orberad](https://github.com/Vasissualiyp/orberad) and check it with `orberad doctor`.
 2. Add both plugins, triage first. Each shows what it declares and asks before it installs:
 
    ```
-   actl plugin add https://github.com/Vasissualiyp/actl-triage
-   actl plugin add https://github.com/Vasissualiyp/actl-supervisor
+   orberad plugin add https://github.com/Vasissualiyp/orberad-triage
+   orberad plugin add https://github.com/Vasissualiyp/orberad-supervisor
    ```
 
-3. Switch it on in `~/.config/agentctl-core/config.toml`:
+3. Switch it on in `~/.config/orberad/config.toml`:
 
    ```toml
    [plugins.supervisor]
@@ -44,40 +44,40 @@ The picture was made with a stand-in harness (`readfake`) and made-up agents, no
    reply = false        # true: it may answer agents; false: it only asks you
    ```
 
-4. If the web server runs, `actl web restart`.
-5. Start it with `actl supervisor start`. Nothing starts by itself.
-6. See that it works: `actl supervisor status` says `running`. Claude Code may first show its
-   folder-trust dialog; answer it on the agent's page or with `actl answer`.
+4. If the web server runs, `orberad web restart`.
+5. Start it with `orberad supervisor start`. Nothing starts by itself.
+6. See that it works: `orberad supervisor status` says `running`. Claude Code may first show its
+   folder-trust dialog; answer it on the agent's page or with `orberad answer`.
 
 **From a checkout** instead of step 2:
 
 ```toml
 [plugins]
-paths = ["~/src/actl-triage", "~/src/actl-supervisor"]
+paths = ["~/src/orberad-triage", "~/src/orberad-supervisor"]
 ```
 
 **Update, switch off, remove** (restart the web server after each). Stop the supervisor first:
 
 ```
-actl supervisor stop
-actl plugin update supervisor
-actl plugin disable supervisor     # back on: actl plugin enable supervisor
-actl plugin remove supervisor      # --purge also deletes its state and settings
+orberad supervisor stop
+orberad plugin update supervisor
+orberad plugin disable supervisor     # back on: orberad plugin enable supervisor
+orberad plugin remove supervisor      # --purge also deletes its state and settings
 ```
 
 ## Use it
 
-`actl supervisor start | stop | status | feed`, each with `--json`.
+`orberad supervisor start | stop | status | feed`, each with `--json`.
 
 ```
-$ actl supervisor start
+$ orberad supervisor start
 supervisor started: box1/claude-4f2a9c01d7e3 (lynx), kind claude, model default
-policy: ~/.config/agentctl-core/supervisor/policy.md (starter written: edit it, the supervisor rereads it)
-It may show Claude's folder-trust dialog first: answer it with `actl answer lynx` or on the agent's page.
+policy: ~/.config/orberad/supervisor/policy.md (starter written: edit it, the supervisor rereads it)
+It may show Claude's folder-trust dialog first: answer it with `orberad answer lynx` or on the agent's page.
 
-$ actl supervisor status
+$ orberad supervisor status
 supervisor: running  box1/claude-4f2a9c01d7e3 (lynx)  idle 4m  kind claude  model default
-policy: ~/.config/agentctl-core/supervisor/policy.md (changed 3d ago)
+policy: ~/.config/orberad/supervisor/policy.md (changed 3d ago)
 replies in the last hour: 2 of 20 · escalations open: 1
   09:15  finch  open    It asks whether to rename the module.
 ```
@@ -105,20 +105,20 @@ that runs. A config file that cannot be read switches everything off.
 
 While `enabled` is false, a supervisor that still runs is told nothing: its feed gives no agent's text, no change and no
 policy, marks nothing as seen, and waits its whole time (45 seconds, unless it asks for less) before it says so. The
-model still makes a call each time; `actl supervisor stop` ends that.
+model still makes a call each time; `orberad supervisor stop` ends that.
 
-| Key | Default | Class | Meaning |
-|---|---|---|---|
-| `enabled` | `false` | config.toml only | `false`: no start, and replies, questions and project files are refused |
-| `reply` | `false` | config.toml only | `true`: it may answer agents |
-| `kind` | `""` | config.toml only | harness kind; `""` = core's `[agents] default_kind` |
-| `model` | `""` | config.toml only | model; `""` = the harness's default |
-| `host` | `""` | config.toml only | machine it runs on; `""` = this one |
-| `policy_file` | `""` | config.toml only | `""` = `<config>/supervisor/policy.md`; `~/` needs HOME |
-| `reply_projects` | `[]` | config.toml only | globs on the project of an agent; empty = all. Limits replies and `supervisor_project`, not the feed or questions to you |
-| `replies_per_hour` | `20` | config.toml only | 0-200 |
-| `escalations_per_hour` | `10` | config.toml only | 0-100 |
-| `starts_per_hour` | `3` | config.toml only | 0-20 |
+| Key                    | Default | Class            | Meaning                                                                                                                  |
+| ---------------------- | ------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `enabled`              | `false` | config.toml only | `false`: no start, and replies, questions and project files are refused                                                  |
+| `reply`                | `false` | config.toml only | `true`: it may answer agents                                                                                             |
+| `kind`                 | `""`    | config.toml only | harness kind; `""` = core's `[agents] default_kind`                                                                      |
+| `model`                | `""`    | config.toml only | model; `""` = the harness's default                                                                                      |
+| `host`                 | `""`    | config.toml only | machine it runs on; `""` = this one                                                                                      |
+| `policy_file`          | `""`    | config.toml only | `""` = `<config>/supervisor/policy.md`; `~/` needs HOME                                                                  |
+| `reply_projects`       | `[]`    | config.toml only | globs on the project of an agent; empty = all. Limits replies and `supervisor_project`, not the feed or questions to you |
+| `replies_per_hour`     | `20`    | config.toml only | 0-200                                                                                                                    |
+| `escalations_per_hour` | `10`    | config.toml only | 0-100                                                                                                                    |
+| `starts_per_hour`      | `3`     | config.toml only | 0-20                                                                                                                     |
 
 A value of the wrong type never allows more: a switch is off, a cap is 0, a list of projects allows none.
 
@@ -140,13 +140,13 @@ replies and questions are capped per hour.
   hour, one per turn, to agents that finished a turn or asked a plain question (each still asks you for every
   permission), and raise up to 10 notes an hour. With `reply = false`, the default, it can only raise notes. A note's title is built by the plugin; its one line is marked
   `supervisor:`.
-- **Who the caller is.** Core names the calling agent by `ACTL_AGENT`, which does not prove it. This plugin also looks
+- **Who the caller is.** Core names the calling agent by `ORBERAD_AGENT`, which does not prove it. This plugin also looks
   at the processes above the caller (where there is a `/proc`): an agent that takes the supervisor's name in its own
   shell is refused, and one that drops its name to pass for a person can neither start nor stop the supervisor. That is
   a hurdle, not a wall. A program of your user can have another program start the call, and can write this plugin's
   state or your `config.toml` directly.
   What holds for whoever calls: the caps, counted per plugin and not per caller, one reply and one question per turn,
-  the word list, the stamp, and no permission prompt answered. Such a program gains little that its own `actl send` does
+  the word list, the stamp, and no permission prompt answered. Such a program gains little that its own `orberad send` does
   not allow. It could read the policy and the feed, take changes so that the supervisor misses them, use up the caps,
   raise notes in the supervisor's name, or stop it.
 - **Stored** in `<state>/plugins/supervisor/`, private to you: the ref of the supervisor, what it has seen (refs,
@@ -175,7 +175,7 @@ With core installed with its `[dev]` extra in the current environment:
 ```
 python -m pytest                      # needs tmux; browser tests are skipped without Playwright
 scripts/check full                    # lint and every test; PYTHON names another interpreter
-actl plugin check .
+orberad plugin check .
 ```
 
 The browser tests need Playwright's browsers (in core's repository, `nix develop` provides them). They write pictures

@@ -10,10 +10,10 @@ from dataclasses import dataclass, field, fields
 from pathlib import Path
 from typing import Any
 
-from agentctl_core.kernel import config
-from agentctl_core.kernel.errors import ConfigError
+from orberad.kernel import config
+from orberad.kernel.errors import ConfigError
 
-from actl_supervisor import runtime
+from orberad_supervisor import runtime
 
 PATTERNS = {
     "kind": re.compile(r"([a-z][a-z0-9_]{0,15})?"),

@@ -3,7 +3,7 @@ started on such a harness. No model and no tool is behind it."""
 
 from __future__ import annotations
 
-from agentctl_core.harness.fake import Fake
+from orberad.harness.fake import Fake
 
 
 class ReadFake(Fake):

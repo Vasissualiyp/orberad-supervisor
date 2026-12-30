@@ -5,10 +5,10 @@ from __future__ import annotations
 import threading
 
 import pytest
-from agentctl_core.kernel.errors import RateLimited
+from orberad.kernel.errors import RateLimited
 
-from actl_supervisor import ledger
 from conftest import NOW
+from orberad_supervisor import ledger
 
 
 def test_count_in_an_hour(rt):

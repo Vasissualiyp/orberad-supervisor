@@ -8,10 +8,10 @@ import subprocess
 import sys
 from types import SimpleNamespace
 
-from actl_supervisor import contributor, runtime
 from conftest import TREE
+from orberad_supervisor import contributor, runtime
 
-SOURCE = TREE / "src" / "actl_supervisor"
+SOURCE = TREE / "src" / "orberad_supervisor"
 
 
 class Recorder:
@@ -61,10 +61,10 @@ def test_what_it_adds(monkeypatch):
 
 def test_it_loads_lightly(tmp_path):
     script = (
-        "import sys, actl_supervisor, actl_supervisor.tools, actl_supervisor.control\n"
-        "actl_supervisor.tools.tools()\n"
+        "import sys, orberad_supervisor, orberad_supervisor.tools, orberad_supervisor.control\n"
+        "orberad_supervisor.tools.tools()\n"
         "heavy = [m for m in sys.modules if m.startswith(tuple("
-        "f'agentctl_core.{p}' for p in ('web', 'cli', 'auth', 'tui', 'mcp')))]\n"
+        "f'orberad.{p}' for p in ('web', 'cli', 'auth', 'tui', 'mcp')))]\n"
         "print(heavy)\n"
     )
     env = {**os.environ, "PYTHONPATH": str(TREE / "src"), "HOME": str(tmp_path)}
@@ -120,4 +120,4 @@ def test_heavy_parts_are_not_imported_at_the_top():
         for node in ast.parse(file.read_text()).body:
             if isinstance(node, ast.ImportFrom) and node.module:
                 parts = node.module.split(".")
-                assert not (parts[0] == "agentctl_core" and parts[1:2] and parts[1] in banned), file
+                assert not (parts[0] == "orberad" and parts[1:2] and parts[1] in banned), file

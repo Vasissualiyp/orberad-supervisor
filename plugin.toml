@@ -19,7 +19,7 @@ commands = []
 services = []
 
 [entry]
-python = "actl_supervisor:contributor"
+python = "orberad_supervisor:contributor"
 
 [uses]
 network = []

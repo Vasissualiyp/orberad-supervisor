@@ -7,10 +7,10 @@ import os
 from collections.abc import Iterable
 from pathlib import Path
 
-from agentctl_core.kernel.errors import Refused
-from agentctl_core.kernel.store import ensure_dir
+from orberad.kernel.errors import Refused
+from orberad.kernel.store import ensure_dir
 
-from actl_supervisor.instructions import (
+from orberad_supervisor.instructions import (
     FIRST_PROMPT,
     INSTRUCTIONS,
     POLICY_STARTER,

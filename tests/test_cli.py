@@ -1,4 +1,4 @@
-"""`actl supervisor`, with the functions behind it stood in for."""
+"""`orberad supervisor`, with the functions behind it stood in for."""
 
 from __future__ import annotations
 
@@ -7,10 +7,10 @@ import io
 import json
 
 import pytest
-from agentctl_core.kernel.errors import Refused
+from orberad.kernel.errors import Refused
 
-from actl_supervisor import cli, control, feed
 from conftest import NOW
+from orberad_supervisor import cli, control, feed
 
 HOSTILE = "mag\x1b[31mp\u202eie"
 STARTED = {
@@ -64,7 +64,7 @@ def test_start(monkeypatch, rt):
         "supervisor started: box1/claude-000000000001 (marmot), kind claude, model default"
     )
     assert lines[1].startswith("policy: /srv/demo/policy.md (starter written")
-    assert "actl answer marmot" in lines[2]
+    assert "orberad answer marmot" in lines[2]
     assert json.loads(run("start", as_json=True)) == STARTED
     monkeypatch.setattr(control, "start", lambda actor: {**STARTED, "started": False})
     assert run("start") == "supervisor already runs: box1/claude-000000000001 (marmot)\n"
@@ -117,11 +117,11 @@ def test_feed_prints_json(monkeypatch, rt):
 
 @pytest.mark.parametrize("agent", [None, "claude-0000000000aa"])
 def test_only_the_supervisor_takes(monkeypatch, rt, agent):
-    from agentctl_core.agents import rails
+    from orberad.agents import rails
 
     monkeypatch.setattr(rails, "_under_harness", lambda pid, proc: False)
     if agent:
-        monkeypatch.setenv("ACTL_AGENT", agent)
+        monkeypatch.setenv("ORBERAD_AGENT", agent)
     rt.store("state").write({"ref": "box1/claude-000000000001"})
     with pytest.raises(Refused) as found:
         run("feed", "--take")
@@ -129,7 +129,7 @@ def test_only_the_supervisor_takes(monkeypatch, rt, agent):
 
 
 def test_the_supervisor_takes(monkeypatch, rt):
-    monkeypatch.setenv("ACTL_AGENT", "claude-000000000001")
+    monkeypatch.setenv("ORBERAD_AGENT", "claude-000000000001")
     rt.store("state").write({"ref": "box1/claude-000000000001"})
     monkeypatch.setattr(feed, "read", lambda **kw: {"taken": kw["take"]})
     assert json.loads(run("feed", "--take")) == {"taken": True}

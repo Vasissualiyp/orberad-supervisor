@@ -8,10 +8,10 @@ import sys
 from dataclasses import replace
 
 import pytest
-from agentctl_core.kernel.errors import Refused
+from orberad.kernel.errors import Refused
 
-from actl_supervisor import callers, control
 from conftest import PERSON, Caller, agent, call, ref
+from orberad_supervisor import callers, control
 
 
 def tree(root, parents: dict[int, int]):
@@ -46,7 +46,7 @@ def test_a_circle_ends(tmp_path):
 @pytest.mark.skipif(not os.path.isdir("/proc/self"), reason="no /proc on this system")
 def test_a_real_child_of_this_process():
     script = (
-        "import sys; from actl_supervisor import callers; from conftest import agent;"
+        "import sys; from orberad_supervisor import callers; from conftest import agent;"
         "print(callers.agent_above([agent(pid=int(sys.argv[1]))]))"
     )
     env = {**os.environ, "PYTHONPATH": os.pathsep.join(p for p in sys.path if p)}

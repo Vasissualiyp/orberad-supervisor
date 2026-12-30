@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from actl_supervisor import settings
-from actl_supervisor.settings import Settings
+from orberad_supervisor import settings
+from orberad_supervisor.settings import Settings
 
 
 def test_everything_is_off_without_a_file(rt):

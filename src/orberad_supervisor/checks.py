@@ -6,9 +6,9 @@ import re
 from collections.abc import Sequence
 from fnmatch import fnmatchcase
 
-from agentctl_core.model.types import Agent
+from orberad.model.types import Agent
 
-from actl_supervisor import safetext
+from orberad_supervisor import safetext
 
 DIALOG_KINDS = ("claude", "screen", "form")
 REPLY_STATES = ("done", "idle", "waiting_input")
@@ -21,7 +21,7 @@ FORBIDDEN: tuple[re.Pattern[str], ...] = tuple(
         r"\bpush\b.{0,40}\b(origin|remote|upstream|main|master)\b",
         r"--force\b",
         r"\bforce[- ]push\b",
-        r"\bactl\s+(kill|delete|answer)\b",
+        r"\borberad\s+(kill|delete|answer)\b",
         r"\brm\s+-[a-z]*r",
         r"--no-verify\b",
         r"\bdangerously",

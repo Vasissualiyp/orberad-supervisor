@@ -10,9 +10,9 @@ import os
 from collections.abc import Iterable
 from pathlib import Path
 
-from agentctl_core.agents import records
-from agentctl_core.model import ids
-from agentctl_core.model.types import Agent
+from orberad.agents import records
+from orberad.model import ids
+from orberad.model.types import Agent
 
 DEPTH = 64
 

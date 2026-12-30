@@ -15,4 +15,4 @@ dependencies = []
 commands = []
 
 [entry]
-python = "actl_triage:contributor"
+python = "orberad_triage:contributor"

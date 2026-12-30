@@ -7,11 +7,11 @@ import stat
 from dataclasses import replace
 
 import pytest
-from agentctl_core.kernel.errors import RateLimited, Refused
-from agentctl_core.model.types import Actor
+from orberad.kernel.errors import RateLimited, Refused
+from orberad.model.types import Actor
 
-from actl_supervisor import control, instructions, ledger, settings
 from conftest import NOW, PERSON
+from orberad_supervisor import control, instructions, ledger, settings
 
 AGENT = Actor("cli", human=False, agent="box1/claude-0000000000ff")
 
@@ -54,7 +54,7 @@ def test_the_start(world, rt, configure):
     assert spec.tools == "read" and spec.args == ()
     assert spec.prompt == instructions.FIRST_PROMPT
     assert (spec.tmux_session, spec.origin, spec.refs) == (
-        "actl-supervisor",
+        "orberad-supervisor",
         "supervisor",
         {"supervisor": "1"},
     )
@@ -77,7 +77,7 @@ def journal(rt) -> list:
 
 
 def test_the_claude_settings_of_its_directory(world, rt, configure):
-    from agentctl_core.kernel.contrib import McpTool
+    from orberad.kernel.contrib import McpTool
 
     class Points:
         def items(self, name):
@@ -93,17 +93,17 @@ def test_the_claude_settings_of_its_directory(world, rt, configure):
     permissions = found["permissions"]
     assert permissions["defaultMode"] == "dontAsk"
     assert permissions["allow"] == [
-        "mcp__actl__supervisor_feed",
-        "mcp__actl__supervisor_reply",
-        "mcp__actl__supervisor_escalate",
-        "mcp__actl__supervisor_project",
+        "mcp__orberad__supervisor_feed",
+        "mcp__orberad__supervisor_reply",
+        "mcp__orberad__supervisor_escalate",
+        "mcp__orberad__supervisor_project",
     ]
     deny = permissions["deny"]
     assert deny[:3] == ["Read", "Grep", "Glob"]
     # a tool of another plugin, and every tool of core's own
-    assert "mcp__actl__lamps_switch" in deny
+    assert "mcp__orberad__lamps_switch" in deny
     for name in ("fleet_send", "fleet_spawn", "fleet_context", "fleet_publish_file"):
-        assert f"mcp__actl__{name}" in deny
+        assert f"mcp__orberad__{name}" in deny
     assert not set(deny) & set(permissions["allow"])
 
 

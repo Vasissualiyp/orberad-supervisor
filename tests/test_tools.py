@@ -6,11 +6,11 @@ import json
 from dataclasses import replace
 
 import pytest
-from agentctl_core.kernel.clock import iso
-from agentctl_core.kernel.errors import NotFound, RateLimited, Refused
+from orberad.kernel.clock import iso
+from orberad.kernel.errors import NotFound, RateLimited, Refused
 
-from actl_supervisor import checks, control, ledger, tools
 from conftest import NOW, PERSON, Caller, call, ref
+from orberad_supervisor import checks, control, ledger, tools
 
 ALL = ("supervisor_feed", "supervisor_reply", "supervisor_escalate", "supervisor_project")
 ACTING = ALL[1:]
@@ -90,7 +90,7 @@ def test_a_reply(world, rt, supervisor, target):
     assert result == {"ref": ref(target), "state": "working"}
     ((to, text, actor, since),) = world.sent
     head, _, body = text.partition("\n")
-    assert head == f"[actl-message from={ref(supervisor)} hop=1/3]"
+    assert head == f"[orberad-message from={ref(supervisor)} hop=1/3]"
     assert body == "The policy says: use the second one."
     assert (to, actor, since) == (ref(target), caller.actor, target.state_since)
     assert events(rt, "supervisor.replied")[0]["scope"] == ref(target)
@@ -135,7 +135,7 @@ def test_a_forbidden_text(world, supervisor, target):
 
 
 def test_the_hops_end(world, supervisor, target):
-    told = replace(supervisor, last_prompt="[actl-message from=box1/x hop=3/3]\nhi")
+    told = replace(supervisor, last_prompt="[orberad-message from=box1/x hop=3/3]\nhi")
     with pytest.raises(Refused) as found:
         call("supervisor_reply", args("supervisor_reply", target), Caller(told))
     assert found.value.code == "hop_limit" and not world.sent

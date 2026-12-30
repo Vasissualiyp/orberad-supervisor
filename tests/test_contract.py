@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from agentctl_core.plugins import loader
-from agentctl_core.testing import plugins
+from orberad.plugins import loader
+from orberad.testing import plugins
 
 from conftest import STAND_INS, TREE
 

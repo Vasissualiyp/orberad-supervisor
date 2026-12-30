@@ -9,12 +9,12 @@ import time
 from dataclasses import replace
 
 import pytest
-from agentctl_core.kernel.clock import iso
-from agentctl_core.kernel.errors import Refused
-from agentctl_core.model.types import Permission, Question, QuestionPart
+from orberad.kernel.clock import iso
+from orberad.kernel.errors import Refused
+from orberad.model.types import Permission, Question, QuestionPart
 
-from actl_supervisor import feed, settings
 from conftest import NOW, ref
+from orberad_supervisor import feed, settings
 
 ME = "box1/claude-0000000000fe"
 
@@ -152,7 +152,7 @@ def test_thirty_at_a_time_the_rest_next(world, rt):
 
 
 def test_long_texts_do_not_lose_an_agent(world, rt):
-    from agentctl_core.mcp import results
+    from orberad.mcp import results
 
     words = 'é"\\ ' * 400
     for n in range(1, 36):

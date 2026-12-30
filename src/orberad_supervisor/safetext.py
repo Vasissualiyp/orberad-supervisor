@@ -5,8 +5,8 @@ from __future__ import annotations
 import unicodedata
 from typing import Any
 
-from agentctl_core.kernel import redact
-from agentctl_core.kernel.text import strip_ansi
+from orberad.kernel import redact
+from orberad.kernel.text import strip_ansi
 
 _BREAKS = str.maketrans("\n\r\t", "   ")
 # control, format (the direction controls and the invisible tag characters), surrogate, and the

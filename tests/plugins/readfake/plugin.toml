@@ -15,4 +15,4 @@ dependencies = []
 commands = []
 
 [entry]
-python = "actl_readfake:contributor"
+python = "orberad_readfake:contributor"

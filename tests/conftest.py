@@ -7,17 +7,17 @@ from dataclasses import replace
 from pathlib import Path
 
 import pytest
-from agentctl_core.agents import records
-from agentctl_core.kernel.clock import FakeClock, iso
-from agentctl_core.kernel.errors import NotFound
-from agentctl_core.kernel.journal import Journal
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.model.types import Actor, Agent
+from orberad.agents import records
+from orberad.kernel.clock import FakeClock, iso
+from orberad.kernel.errors import NotFound
+from orberad.kernel.journal import Journal
+from orberad.kernel.paths import Paths
+from orberad.model.types import Actor, Agent
 
 import homeguard  # noqa: F401 - before anything of the plugin: from here on no home is the real one
-from actl_supervisor import control, feed, runtime, tools
+from orberad_supervisor import control, feed, runtime, tools
 
-pytest_plugins = ["agentctl_core.testing.isolation"]
+pytest_plugins = ["orberad.testing.isolation"]
 
 TREE = Path(__file__).resolve().parent.parent
 STAND_INS = TREE / "tests" / "plugins"

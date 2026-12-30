@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from agentctl_core.kernel.contrib import McpTool
-from agentctl_core.kernel.errors import Refused
+from orberad.kernel.contrib import McpTool
+from orberad.kernel.errors import Refused
 
 ONLY = "only the supervisor agent may use this tool"
 SWITCHED_OFF = "the owner switched the supervisor off"
@@ -16,7 +16,7 @@ FRESH_S = 5.0  # how old what is known of another machine may be when a reply is
 
 
 def _only_supervisor(caller: Any) -> None:
-    from actl_supervisor import callers, control
+    from orberad_supervisor import callers, control
 
     ref = control.supervisor_ref()
     if caller.ref is None or ref is None or caller.ref != ref:
@@ -29,7 +29,7 @@ def _only_supervisor(caller: Any) -> None:
 
 def _acting(caller: Any) -> Any:
     """The settings as they are now, for a tool that does something."""
-    from actl_supervisor import settings
+    from orberad_supervisor import settings
 
     _only_supervisor(caller)
     s = settings.in_force()
@@ -39,7 +39,7 @@ def _acting(caller: Any) -> Any:
 
 
 def feed_tool(args: dict, caller: Any) -> dict:
-    from actl_supervisor import feed
+    from orberad_supervisor import feed
 
     _only_supervisor(caller)
     wait = args.get("timeout_s", 45)
@@ -47,11 +47,11 @@ def feed_tool(args: dict, caller: Any) -> dict:
 
 
 def reply_tool(args: dict, caller: Any) -> dict:
-    from agentctl_core.agents import stamp
-    from agentctl_core.hosts import route
-    from agentctl_core.model import ids
+    from orberad.agents import stamp
+    from orberad.hosts import route
+    from orberad.model import ids
 
-    from actl_supervisor import checks, ledger, runtime
+    from orberad_supervisor import checks, ledger, runtime
 
     s = _acting(caller)
     target = route.resolve(args["ref"], max_age=FRESH_S)
@@ -86,10 +86,10 @@ def reply_tool(args: dict, caller: Any) -> dict:
 
 
 def escalate_tool(args: dict, caller: Any) -> dict:
-    from agentctl_core.hosts import route
-    from agentctl_core.model import ids
+    from orberad.hosts import route
+    from orberad.model import ids
 
-    from actl_supervisor import ledger, runtime, safetext
+    from orberad_supervisor import ledger, runtime, safetext
 
     s = _acting(caller)
     target = route.resolve(args["ref"])
@@ -123,9 +123,9 @@ def escalate_tool(args: dict, caller: Any) -> dict:
 
 
 def project_tool(args: dict, caller: Any) -> dict:
-    from agentctl_core.hosts import inventory, route
+    from orberad.hosts import inventory, route
 
-    from actl_supervisor import checks, project
+    from orberad_supervisor import checks, project
 
     s = _acting(caller)
     target = route.resolve(args["ref"])

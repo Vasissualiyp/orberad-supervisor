@@ -1,4 +1,4 @@
-"""`actl supervisor`: start, stop, status, feed."""
+"""`orberad supervisor`: start, stop, status, feed."""
 
 from __future__ import annotations
 
@@ -7,15 +7,16 @@ import os
 import time
 from typing import Any, TextIO
 
-from agentctl_core.agents import rails
-from agentctl_core.cli.output import emit_json
-from agentctl_core.kernel.errors import Refused
-from agentctl_core.model import ids
+from orberad.agents import rails
+from orberad.cli.output import emit_json
+from orberad.kernel.errors import Refused
+from orberad.model import ids
 
-from actl_supervisor import callers, control, feed, safetext
+from orberad_supervisor import callers, control, feed, safetext
 
 TRUST = (
-    "It may show Claude's folder-trust dialog first: answer it with `actl answer {who}` or on the"
+    "It may show Claude's folder-trust dialog first: answer it with `orberad answer {who}` or on "
+    "the"
     " agent's page."
 )
 

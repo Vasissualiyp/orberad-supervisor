@@ -1,4 +1,4 @@
-"""A home with the plugin and the two stand-ins, a real tmux, and `actl` as processes."""
+"""A home with the plugin and the two stand-ins, a real tmux, and `orberad` as processes."""
 
 from __future__ import annotations
 
@@ -12,8 +12,8 @@ import tempfile
 import time
 from pathlib import Path
 
-from agentctl_core.testing import plugins
-from agentctl_core.testing.web import PERSON
+from orberad.testing import plugins
+from orberad.testing.web import PERSON
 
 TREE = Path(__file__).resolve().parent.parent
 STAND_INS = [TREE / "tests" / "plugins" / name for name in ("triage", "readfake")]
@@ -22,28 +22,28 @@ WAIT_S = 90.0
 
 
 def make_home(home: Path, supervisor: str = "", trees: list[Path] | None = None) -> dict[str, str]:
-    """The environment of processes whose ACTL_HOME has the plugin, without PYTHONPATH."""
+    """The environment of processes whose ORBERAD_HOME has the plugin, without PYTHONPATH."""
     plugins.home_with(trees or [*STAND_INS, TREE], home)
     env = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
-    env["ACTL_HOME"] = str(home)
+    env["ORBERAD_HOME"] = str(home)
     configure(env, supervisor or 'enabled = true\nkind = "readfake"')
     return env
 
 
 def configure(env: dict[str, str], supervisor: str) -> None:
-    config = Path(env["ACTL_HOME"]) / "config" / "config.d" / "20-test.toml"
+    config = Path(env["ORBERAD_HOME"]) / "config" / "config.d" / "20-test.toml"
     config.write_text(f'[agents]\ndefault_kind = "fake"\n\n[plugins.supervisor]\n{supervisor}\n')
 
 
 def set_flags(env: dict[str, str], text: str) -> None:
     """What the stand-in triage answers."""
-    folder = Path(env["ACTL_HOME"]) / "state" / "plugins" / "triage"
+    folder = Path(env["ORBERAD_HOME"]) / "state" / "plugins" / "triage"
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "flags.json").write_text(text)
 
 
-def actl(env: dict[str, str], *args: str, code: int = 0) -> str:
-    """An `actl` command as a person types it."""
+def orberad(env: dict[str, str], *args: str, code: int = 0) -> str:
+    """An `orberad` command as a person types it."""
     done = subprocess.run(
         [sys.executable, "-P", "-c", PERSON, *args],
         env=env,
@@ -57,14 +57,15 @@ def actl(env: dict[str, str], *args: str, code: int = 0) -> str:
     return done.stdout if code == 0 else done.stderr
 
 
-def actl_json(env: dict[str, str], *args: str) -> dict:
-    return json.loads(actl(env, *args, "--json"))
+def orberad_json(env: dict[str, str], *args: str) -> dict:
+    return json.loads(orberad(env, *args, "--json"))
 
 
 def node_call(env: dict[str, str], op: str, payload: dict) -> str:
-    """What `actl node call` answers to another machine. The shell that starts it ends at once, so
-    neither an sshd nor a coding agent that runs the tests is above it: core looks for both."""
-    folder = Path(tempfile.mkdtemp(dir=env["ACTL_HOME"]))
+    """What `orberad node call` answers to another machine. The shell that starts it ends at
+    once, so neither an sshd nor a coding agent that runs the tests is above it: core looks for
+    both."""
+    folder = Path(tempfile.mkdtemp(dir=env["ORBERAD_HOME"]))
     body = json.dumps({"v": 1, "op": op, "from": "box2", "payload": payload})
     (folder / "in").write_text(body)
     command = shlex.join([sys.executable, "-P", "-c", PERSON, "node", "call", op])
@@ -75,12 +76,12 @@ def node_call(env: dict[str, str], op: str, payload: dict) -> str:
 
 
 class Mcp:
-    """`actl mcp` as the agent `key` runs it: one process, asked again and again."""
+    """`orberad mcp` as the agent `key` runs it: one process, asked again and again."""
 
     def __init__(self, env: dict[str, str], key: str) -> None:
         self.process = subprocess.Popen(
-            [sys.executable, "-P", "-m", "agentctl_core", "mcp"],
-            env={**env, "ACTL_AGENT": key},
+            [sys.executable, "-P", "-m", "orberad", "mcp"],
+            env={**env, "ORBERAD_AGENT": key},
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
             text=True,
@@ -129,13 +130,13 @@ def until(check, *, what: str, timeout: float = WAIT_S):
 
 def journal(env: dict[str, str], name: str) -> list[dict]:
     found = []
-    for file in sorted((Path(env["ACTL_HOME"]) / "state" / "journal").glob("*.jsonl")):
+    for file in sorted((Path(env["ORBERAD_HOME"]) / "state" / "journal").glob("*.jsonl")):
         found += [json.loads(line) for line in file.read_text().splitlines()]
     return [line for line in found if line["name"] == name]
 
 
 def cards(env: dict[str, str]) -> dict[str, dict]:
-    return {c["ref"]: c for c in actl_json(env, "ls", "--all")["cards"]}
+    return {c["ref"]: c for c in orberad_json(env, "ls", "--all")["cards"]}
 
 
 def project(folder: Path) -> Path:
@@ -147,7 +148,7 @@ def project(folder: Path) -> Path:
 
 
 def new_agent(env: dict[str, str], cwd: Path, prompt: str) -> str:
-    found = actl_json(env, "new", "--kind", "fake", "--dir", str(cwd), prompt)
+    found = orberad_json(env, "new", "--kind", "fake", "--dir", str(cwd), prompt)
     ref = found["card"]["ref"]
     until(lambda: cards(env)[ref]["state"] != "working", what=f"{prompt} to be done")
     return ref

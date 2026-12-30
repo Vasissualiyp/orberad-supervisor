@@ -6,12 +6,12 @@ import os
 from collections.abc import Mapping
 from pathlib import Path
 
-from agentctl_core.kernel import redact
-from agentctl_core.kernel.errors import NotFound, Refused
-from agentctl_core.model.types import Agent
+from orberad.kernel import redact
+from orberad.kernel.errors import NotFound, Refused
+from orberad.model.types import Agent
 
-from actl_supervisor import safetext
-from actl_supervisor.files import read_exactly
+from orberad_supervisor import safetext
+from orberad_supervisor.files import read_exactly
 
 NAMES = ("README.md", "CLAUDE.md", "AGENTS.md")
 TEXT_MAX = 40_000
